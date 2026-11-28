@@ -1,10 +1,13 @@
 package SystemFeatures;
 import Department.Department;
+import Employee.*;
 import EmployeeManagment.*;
 import enums.*;
-import Employee.*;
 import java.util.ArrayList;
-public class UpdateEmployee {
+
+
+public class UpdateEmployee
+{
     private EmployeeManager manager = EmployeeManager.getInstance();
     private ArrayList<Employee> employees = manager.getEmployees();
 
