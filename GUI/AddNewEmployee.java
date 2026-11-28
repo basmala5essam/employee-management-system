@@ -217,8 +217,7 @@ public class AddNewEmployee extends JFrame {
                     } else if (department.equals("SALES")) {
                         d = Sales.getInstance();
                     }
-                    //********** debugged hena ************ /
-                    //*********fixed the scope issues with v and emp. made the position being passed of type position type, not string */
+                    
                     boolean v = false;
                     Employee emp = null;
                     try{
@@ -231,8 +230,6 @@ public class AddNewEmployee extends JFrame {
 
                         } else if (d!=null && employeeType.equals("PART TIME")) {
                             // Handle part-time employee data
-                            //************debugged hena******/
-                            //*********wrong order of hourly rate and hours worked so problem with the data type being passed(double wont be narrowed to int and will cause error) ****/
                         emp = new ParttimeEmployee(fullName, Integer.parseInt(employeeId), d, Integer.parseInt(age), position, Double.parseDouble(hourlyRate),Integer.parseInt(hoursWorked));
                             // Perform validation and processing for part-time employee
                             v = ValidateEmployee.validateEmployee(emp);
