@@ -5,7 +5,7 @@ import enums.PositionType;
 
 public abstract class Employee {
     protected int EmployeeID;
-    protected  String FullName;
+    protected String FullName;
     protected Department department;
     protected int age;
     protected PositionType position;

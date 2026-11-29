@@ -33,7 +33,7 @@ public class ViewEmployeeFrame extends JFrame {
     private JPanel topPanel, centerPanel, bottomPanel;
     private JScrollPane tableScroll;
     private EmployeeManager employeeManager = EmployeeManager.getInstance();
-    private DepartmentManager departmentManager = new DepartmentManager();
+    private DepartmentManager departmentManager = DepartmentManager.getInstance();
     private ArrayList<Employee> employees = employeeManager.getEmployees();
     private Listener listener = new Listener();
     private DepartmentFilterListener deptFilterListener = new DepartmentFilterListener();

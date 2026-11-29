@@ -4,12 +4,19 @@ import enums.DepartmentType;
 import java.util.ArrayList;
 
 public class DepartmentManager {
+    private static DepartmentManager instance;
     private final ArrayList<Department> departments = new ArrayList<>();
 
-    // one Department object per DepartmentType (HR, IT, ...)
-    public DepartmentManager() {
-        for (DepartmentType type : DepartmentType.values()) {
-            departments.add(new Department(type, type.ordinal() + 1));
+    private DepartmentManager() {}
+
+    public static DepartmentManager getInstance() {
+        if (instance == null) instance = new DepartmentManager();
+        return instance;
+    }
+
+     public void addDepartment(Department d) {
+        if (d != null && !departments.contains(d)) {
+            departments.add(d);
         }
     }
 

@@ -13,7 +13,7 @@ public class EmployeeFileHandler
 
     private static final String FILE_NAME = "employee.csv";   // file's relative path
     private final File file = new File(FILE_NAME);
-    private final DepartmentManager departmentManager = new DepartmentManager();
+    private final DepartmentManager departmentManager = DepartmentManager.getInstance();
 
 
     // helper function to load the csv file line by line
@@ -68,10 +68,10 @@ public class EmployeeFileHandler
     }
     /*NOTE: what loadEmployees does:
     loadEmployees(): file to objects:
-    - Reads the file and rebuilds your FulltimeEmployee and ParttimeEmployee objects from the text in it.
+    - Reads the file and rebuilds FulltimeEmployee and ParttimeEmployee objects from the text in it.
     - Returns them as an ArrayList<Employee>.
-    - Called once, when the app starts (in the manager's constructor).
-    - If the file doesn't exist yet (first launch), it returns an empty list. */
+    - Called once when the app starts (in the manager's constructor).
+    - If the file doesn't exist yet (aka first launch) it returns an empty list. */
     
     public void saveEmployees(ArrayList<Employee> employees)
     {

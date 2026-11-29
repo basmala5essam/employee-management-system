@@ -4,22 +4,17 @@ import Employee.*;
 import EmployeeManagment.*;
 import enums.*;
 import java.util.ArrayList;
+import SystemFeatures.Search.*;
 
 
 public class UpdateEmployee
 {
     private EmployeeManager manager = EmployeeManager.getInstance();
-    private ArrayList<Employee> employees = manager.getEmployees();
+    private Search search = new Search();
 
     //update employee for full time
     public boolean updateEmployee(int oldId,EmployeeType newType,int newId,String newFullName, Department newDepartment, int newAge, PositionType newPosition, double InitialSalary, double bonus){
-        Employee selectedEmployee=null;
-        for(Employee e:employees){
-            if(e.getEmployeeID()==oldId){
-                selectedEmployee = e;
-                break;
-            }
-        }
+        Employee selectedEmployee = search.searchByID(oldId);
         if(selectedEmployee==null){
             return false;
         }
@@ -45,13 +40,7 @@ public class UpdateEmployee
     }
     //update employee for part time
     public boolean updateEmployee(int oldId,EmployeeType newType,int newId, String newFullName, Department newDepartment, int newAge, PositionType newPosition, double hourlyRate, int hoursWorked){
-        Employee selectedEmployee=null;
-        for(Employee e:employees){
-            if(e.getEmployeeID()==oldId){
-                selectedEmployee = e;
-                break;
-            }
-        }
+        Employee selectedEmployee = search.searchByID(oldId);
         if(selectedEmployee==null){
             return false;
         }
